@@ -1,24 +1,48 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Random Quote Generator</title>
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Tracker</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<div class="container">
-    <h1>✨ Random Quote Generator</h1>
+    <div class="container">
+        <h1>🏃 Fitness Tracker</h1>
+        <p>Track your daily fitness goals</p>
 
-    <div class="quote-box">
-        <p id="quote">Believe in yourself!</p>
-        <h3 id="author">- Unknown</h3>
+        <div class="card">
+            <h2>👟 Daily Steps</h2>
+            <h1 id="steps">0</h1>
+            <p>Goal: 10000 Steps</p>
+            <input type="number" id="stepInput" placeholder="Enter your steps">
+            <button onclick="addSteps()">Add Steps</button>
+        </div>
+
+        <div class="card">
+            <h2>🔥 Calories Burned</h2>
+            <h1 id="calories">0</h1>
+            <p>Calories</p>
+        </div>
+
+        <div class="card">
+            <h2>💪 Workout Tracker</h2>
+            <input type="text" id="workout" placeholder="Enter workout name">
+            <button onclick="addWorkout()">Add Workout</button>
+            <ul id="workoutList"></ul>
+        </div>
+
+        <div class="card">
+            <h2>📊 Daily Progress</h2>
+            <div class="progress">
+                <div id="progressBar"></div>
+            </div>
+            <p id="progressText">0% Completed</p>
+        </div>
     </div>
 
-    <button onclick="newQuote()">New Quote</button>
-</div>
-
-<script src="script.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>

@@ -1,52 +1,61 @@
-const quotes = [
-    {
-        text: "Believe you can and you're halfway there.",
-        author: "Theodore Roosevelt"
-    },
-    {
-        text: "Dream big and dare to fail.",
-        author: "Norman Vaughan"
-    },
-    {
-        text: "Never give up on your dreams.",
-        author: "Unknown"
-    },
-    {
-        text: "The future depends on what you do today.",
-        author: "Mahatma Gandhi"
-    },
-    {
-        text: "Every day is a new beginning.",
-        author: "Unknown"
-    },
-    {
-        text: "Success is the sum of small efforts.",
-        author: "Robert Collier"
-    },
-    {
-        text: "Stay positive and work hard.",
-        author: "Unknown"
-    }
-];
 
-let previousIndex = -1;
+let totalSteps = Number(localStorage.getItem("steps")) || 0;
+let workouts = JSON.parse(localStorage.getItem("workouts")) || [];
 
-function newQuote() {
-    let randomIndex;
+function updateDisplay() {
+    document.getElementById("steps").innerText = totalSteps;
 
-    do {
-        randomIndex = Math.floor(
-            Math.random() * quotes.length
-        );
-    } while (randomIndex === previousIndex);
+    let calories = Math.round(totalSteps * 0.04);
+    document.getElementById("calories").innerText = calories;
 
-    previousIndex = randomIndex;
+    let progress = Math.min((totalSteps / 10000) * 100, 100);
 
-    document.getElementById("quote").textContent =
-        '"' + quotes[randomIndex].text + '"';
+    document.getElementById("progressBar").style.width = progress + "%";
 
-    document.getElementById("author").textContent =
-        "- " + quotes[randomIndex].author;
+    document.getElementById("progressText").innerText =
+        Math.round(progress) + "% Completed";
+
+    localStorage.setItem("steps", totalSteps);
+
+    displayWorkouts();
 }
 
-newQuote()
+function addSteps() {
+    let input = document.getElementById("stepInput");
+    let steps = Number(input.value);
+
+    if (steps > 0 && Number.isInteger(steps)) {
+        totalSteps += steps;
+        input.value = "";
+        updateDisplay();
+    } else {
+        alert("Please enter valid steps!");
+    }
+}
+
+function addWorkout() {
+    let input = document.getElementById("workout");
+    let workout = input.value.trim();
+
+    if (workout !== "") {
+        workouts.push(workout);
+        localStorage.setItem("workouts", JSON.stringify(workouts));
+        input.value = "";
+        displayWorkouts();
+    } else {
+        alert("Please enter workout name!");
+    }
+}
+
+function displayWorkouts() {
+    let list = document.getElementById("workoutList");
+    list.innerHTML = "";
+
+    workouts.forEach(function(item) {
+        let li = document.createElement("li");
+        li.innerText = item;
+        list.appendChild(li);
+    });
+}
+
+updateDisplay();
